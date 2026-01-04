@@ -17,7 +17,7 @@ Summary(ru.UTF-8):	Дисплейный менеджер GNOME
 Summary(uk.UTF-8):	Дисплейний менеджер GNOME
 Name:		gdm
 Version:	48.0
-Release:	2
+Release:	3
 Epoch:		2
 License:	GPL v2+
 Group:		X11/Applications
@@ -37,6 +37,7 @@ Patch1:		%{name}-xsession.patch
 Patch2:		%{name}-defaults.patch
 Patch3:		%{name}-both-libraries.patch
 Patch4:		display-fallback.patch
+Patch5:		no-merged-usr.patch
 URL:		https://wiki.gnome.org/Projects/GDM
 BuildRequires:	accountsservice-devel >= 0.6.35
 BuildRequires:	audit-libs-devel
@@ -218,6 +219,7 @@ Pakiet zawiera statyczne biblioteki GDM.
 %patch -P2 -p1
 %patch -P3 -p1
 %patch -P4 -p1
+%patch -P5 -p1
 
 %build
 %meson \
