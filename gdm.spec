@@ -38,6 +38,7 @@ Patch2:		%{name}-defaults.patch
 Patch3:		%{name}-both-libraries.patch
 Patch4:		display-fallback.patch
 Patch5:		no-merged-usr.patch
+Patch6:		%{name}-bool.patch
 URL:		https://wiki.gnome.org/Projects/GDM
 BuildRequires:	accountsservice-devel >= 0.6.35
 BuildRequires:	audit-libs-devel
@@ -220,6 +221,7 @@ Pakiet zawiera statyczne biblioteki GDM.
 %patch -P3 -p1
 %patch -P4 -p1
 %patch -P5 -p1
+%patch -P6 -p1
 
 %build
 %meson \
