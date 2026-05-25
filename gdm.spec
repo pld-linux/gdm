@@ -339,7 +339,7 @@ fi
 %attr(755,root,root) %{_libexecdir}/gdm-simple-chooser
 %attr(755,root,root) %{_libexecdir}/gdm-wayland-session
 %attr(755,root,root) %{_libexecdir}/gdm-x-session
-%attr(755,root,root) /%{_lib}/security/pam_gdm.so
+/%{_lib}/security/pam_gdm.so
 /lib/udev/rules.d/61-gdm.rules
 %dir %{_sysconfdir}/gdm
 %dir %{_sysconfdir}/gdm/Init
@@ -377,14 +377,14 @@ fi
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libgdm.so.1.0.0
-%attr(755,root,root) %ghost %{_libdir}/libgdm.so.1
+%{_libdir}/libgdm.so.1.0.0
+%ghost %{_libdir}/libgdm.so.1
 %{_libdir}/girepository-1.0/Gdm-1.0.typelib
 %{_datadir}/glib-2.0/schemas/org.gnome.login-screen.gschema.xml
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libgdm.so
+%{_libdir}/libgdm.so
 %{_includedir}/gdm
 %{_pkgconfigdir}/gdm.pc
 %{_pkgconfigdir}/gdm-pam-extensions.pc
