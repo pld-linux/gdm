@@ -16,13 +16,13 @@ Summary(pt_BR.UTF-8):	Gerenciador de Entrada do GNOME
 Summary(ru.UTF-8):	Дисплейный менеджер GNOME
 Summary(uk.UTF-8):	Дисплейний менеджер GNOME
 Name:		gdm
-Version:	49.4
+Version:	50.1
 Release:	1
 Epoch:		2
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gdm/49/%{name}-%{version}.tar.xz
-# Source0-md5:	195f749dded92e5e31b222aea687e78e
+Source0:	https://download.gnome.org/sources/gdm/50/%{name}-%{version}.tar.xz
+# Source0-md5:	aed5adf1f054c76b5a4da739887f30c1
 Source1:	%{name}.pamd
 Source2:	%{name}.init
 Source3:	%{name}-pld-logo.png
@@ -32,11 +32,9 @@ Source6:	%{name}-default.desktop
 Source9:	%{name}.tmpfiles
 Source10:	%{name}-fingerprint.pamd
 Source11:	%{name}-launch-environment.pamd
-Patch0:		%{name}-xdmcp.patch
+Patch0:		%{name}-greeter-username.patch
 Patch1:		%{name}-xsession.patch
-Patch2:		%{name}-defaults.patch
 Patch3:		%{name}-both-libraries.patch
-Patch4:		display-fallback.patch
 URL:		https://wiki.gnome.org/Projects/GDM
 BuildRequires:	accountsservice-devel >= 0.6.35
 BuildRequires:	audit-libs-devel
@@ -45,40 +43,28 @@ BuildRequires:	dconf-devel
 BuildRequires:	gettext-tools >= 0.19.8
 BuildRequires:	glib2-devel >= %{glib2_ver}
 BuildRequires:	gobject-introspection-devel >= 0.9.12
-BuildRequires:	gtk+3-devel >= 3.0.0
 BuildRequires:	iso-codes
 BuildRequires:	json-glib-devel >= 1.2.0
 BuildRequires:	keyutils-devel >= 1.6
-BuildRequires:	libcanberra-gtk3-devel >= 0.4
 BuildRequires:	libgudev-devel >= 232
 BuildRequires:	libselinux-devel
 BuildRequires:	libstdc++-devel
-BuildRequires:	libwrap-devel
-BuildRequires:	libxcb-devel
 BuildRequires:	meson >= 0.57
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pam-devel
 BuildRequires:	pkgconfig
 BuildRequires:	plymouth-devel
+BuildRequires:	polkit-devel
 BuildRequires:	rpmbuild(find_lang) >= 1.23
 BuildRequires:	rpmbuild(macros) >= 2.042
-# >= 1:257 for userdb support
+# TODO: >= 1:257 for userdb support
 BuildRequires:	systemd-devel >= 1:209
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	udev-devel
-BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xorg-lib-libXau-devel
-BuildRequires:	xorg-lib-libXdmcp-devel
-BuildRequires:	xorg-lib-libXext-devel
-BuildRequires:	xorg-lib-libXft-devel
-BuildRequires:	xorg-lib-libXi-devel
-BuildRequires:	xorg-lib-libXinerama-devel
-# for "XServer disables tcp access by default" detection
-BuildRequires:	xorg-xserver-server-devel >= 1.17
 BuildRequires:	xz
 BuildRequires:	yelp-tools
 Requires(post,postun):	glib2 >= %{glib2_ver}
-Requires(post,postun):	gtk-update-icon-cache
 Requires(postun):	/usr/sbin/groupdel
 Requires(postun):	/usr/sbin/userdel
 Requires(pre):	/bin/id
@@ -88,21 +74,17 @@ Requires(posttrans):	dconf
 Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
 Requires:	/usr/bin/X
 Requires:	accountsservice >= 0.6.35
-Requires:	dbus-x11
 Requires:	gdm-wm >= 3.2.1
 Requires:	glib2 >= %{glib2_ver}
 Requires:	gnome-session >= 3.26.0
 Requires:	gnome-settings-daemon >= 3.26.0
-Requires:	hicolor-icon-theme
 Requires:	iso-codes
 Requires:	json-glib >= 1.2.0
-Requires:	libcanberra-gtk3 >= 0.4
 Requires:	libgudev >= 232
 Requires:	pam >= 0.99.7.1
 Requires:	polkit-gnome >= 0.93
 Requires:	which
 Requires:	xinitrc-ng >= 1.0
-Requires:	xorg-app-sessreg
 Requires:	xorg-app-xmodmap
 Suggests:	ConsoleKit-x11 >= 0.4.1
 Suggests:	pam-pam_gnome_keyring
@@ -216,9 +198,7 @@ Pakiet zawiera statyczne biblioteki GDM.
 %setup -q
 %patch -P0 -p1
 %patch -P1 -p1
-%patch -P2 -p1
 %patch -P3 -p1
-%patch -P4 -p1
 
 %build
 %meson \
@@ -226,16 +206,11 @@ Pakiet zawiera statyczne biblioteki GDM.
 	-Dgdm-xsession=true \
 	-Dgroup=xdm \
 	-Dinitial-vt=9 \
-	-Dipv6=true \
 	-Dlibaudit=enabled \
 	-Dpam-mod-dir=/%{_lib}/security \
 	-Dpam-prefix=/etc \
 	-Dplymouth=enabled \
-	-Dselinux=enabled \
-	-Dtcp-wrappers=true \
-	-Dudev-dir=/lib/udev/rules.d \
-	-Duser=xdm \
-	-Dxdmcp=enabled
+	-Dselinux=enabled
 
 %meson_build
 
@@ -278,17 +253,7 @@ umask 022
 %groupadd -g 55 -r -f xdm
 %useradd -u 55 -r -d /home/services/xdm -s /bin/false -c "X Display Manager" -g xdm xdm
 
-%post
-%update_icon_cache hicolor
-%banner %{name} -e << EOF
-!!!!!!!!!!!!!!!!!!!!!!! WARNING !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! If you want to run Xorg sessions you have to give Xwrapper root permissons. !
-! To do this, set 'needs_root_rights = yes' in /etc/X11/Xwrapper.config       !
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-EOF
-
 %postun
-%update_icon_cache hicolor
 if [ "$1" = "0" ]; then
 	%userremove xdm
 	%groupremove xdm
@@ -329,27 +294,20 @@ fi
 %doc AUTHORS MAINTAINERS NEWS README.md
 %attr(755,root,root) %{_sbindir}/gdm
 %attr(755,root,root) %{_bindir}/gdm-config
-%attr(755,root,root) %{_bindir}/gdmflexiserver
-%attr(755,root,root) %{_libexecdir}/gdm-host-chooser
+%attr(755,root,root) %{_libexecdir}/gdm-new-session
 %attr(755,root,root) %{_libexecdir}/gdm-runtime-config
 %attr(755,root,root) %{_libexecdir}/gdm-session-worker
-%attr(755,root,root) %{_libexecdir}/gdm-simple-chooser
 %attr(755,root,root) %{_libexecdir}/gdm-wayland-session
 %attr(755,root,root) %{_libexecdir}/gdm-x-session
 /%{_lib}/security/pam_gdm.so
 %dir %{_sysconfdir}/gdm
-%dir %{_sysconfdir}/gdm/Init
-%attr(755,root,root) %config %{_sysconfdir}/gdm/Init/Default
-%attr(755,root,root) %config %{_sysconfdir}/gdm/PreSession
-%attr(755,root,root) %config %{_sysconfdir}/gdm/PostSession
 %attr(755,root,root) %config %{_sysconfdir}/gdm/Xsession
-%dir %{_sysconfdir}/gdm/PostLogin
-%config %{_sysconfdir}/gdm/PostLogin/Default.sample
 %attr(640,root,xdm) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/gdm/custom.conf
 %config(noreplace) %verify(not md5 mtime size) /etc/dbus-1/system.d/gdm.conf
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) /etc/pam.d/gdm-*
 %attr(640,root,root) %config(noreplace) %verify(not md5 mtime size) /etc/security/blacklist.gdm
 %{_datadir}/dconf/profile/gdm
+%{_datadir}/polkit-1/actions/org.gnome.displaymanager.policy
 %{_datadir}/polkit-1/rules.d/20-gdm.rules
 %dir %{systemduserunitdir}/gnome-session@gnome-login.target.d
 %{systemduserunitdir}/gnome-session@gnome-login.target.d/gnome-login.session.conf
@@ -370,6 +328,7 @@ fi
 %defattr(644,root,root,755)
 %attr(754,root,root) /etc/rc.d/init.d/gdm
 %{systemdunitdir}/gdm.service
+%{systemdunitdir}/gnome-headless-session@.service
 
 %files libs
 %defattr(644,root,root,755)

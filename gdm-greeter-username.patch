@@ -1,0 +1,11 @@
+--- gdm-50.1/daemon/gdm-launch-environment.c.orig	2026-05-28 16:22:49.000000000 +0200
++++ gdm-50.1/daemon/gdm-launch-environment.c	2026-07-23 09:35:42.004141874 +0200
+@@ -51,7 +51,7 @@
+ #include "gdm-settings-keys.h"
+ 
+ #define GDM_GREETER_SESSION "gnome-greeter"
+-#define GDM_GREETER_USERNAME "gdm-greeter"
++#define GDM_GREETER_USERNAME "xdm"
+ #define GDM_GREETER_DISP_NAME "GDM Greeter"
+ 
+ #define INITIAL_SETUP_SESSION "gnome-initial-setup"
