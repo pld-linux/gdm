@@ -16,13 +16,13 @@ Summary(pt_BR.UTF-8):	Gerenciador de Entrada do GNOME
 Summary(ru.UTF-8):	Дисплейный менеджер GNOME
 Summary(uk.UTF-8):	Дисплейний менеджер GNOME
 Name:		gdm
-Version:	48.0
-Release:	6
+Version:	49.3
+Release:	1
 Epoch:		2
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gdm/48/%{name}-%{version}.tar.xz
-# Source0-md5:	a17868752c9a90ed560891886f2882f2
+Source0:	https://download.gnome.org/sources/gdm/49/%{name}-%{version}.tar.xz
+# Source0-md5:	f966997dbfd20ecdde100d05c13f06d5
 Source1:	%{name}.pamd
 Source2:	%{name}.init
 Source3:	%{name}-pld-logo.png
@@ -37,8 +37,6 @@ Patch1:		%{name}-xsession.patch
 Patch2:		%{name}-defaults.patch
 Patch3:		%{name}-both-libraries.patch
 Patch4:		display-fallback.patch
-Patch5:		no-merged-usr.patch
-Patch6:		%{name}-bool.patch
 URL:		https://wiki.gnome.org/Projects/GDM
 BuildRequires:	accountsservice-devel >= 0.6.35
 BuildRequires:	audit-libs-devel
@@ -64,6 +62,7 @@ BuildRequires:	pkgconfig
 BuildRequires:	plymouth-devel
 BuildRequires:	rpmbuild(find_lang) >= 1.23
 BuildRequires:	rpmbuild(macros) >= 2.042
+# >= 1:257 for userdb support
 BuildRequires:	systemd-devel >= 1:209
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	udev-devel
@@ -220,8 +219,6 @@ Pakiet zawiera statyczne biblioteki GDM.
 %patch -P2 -p1
 %patch -P3 -p1
 %patch -P4 -p1
-%patch -P5 -p1
-%patch -P6 -p1
 
 %build
 %meson \
@@ -340,7 +337,6 @@ fi
 %attr(755,root,root) %{_libexecdir}/gdm-wayland-session
 %attr(755,root,root) %{_libexecdir}/gdm-x-session
 /%{_lib}/security/pam_gdm.so
-/lib/udev/rules.d/61-gdm.rules
 %dir %{_sysconfdir}/gdm
 %dir %{_sysconfdir}/gdm/Init
 %attr(755,root,root) %config %{_sysconfdir}/gdm/Init/Default
@@ -356,7 +352,7 @@ fi
 %{_datadir}/dconf/profile/gdm
 %{_datadir}/polkit-1/rules.d/20-gdm.rules
 %dir %{systemduserunitdir}/gnome-session@gnome-login.target.d
-%{systemduserunitdir}/gnome-session@gnome-login.target.d/session.conf
+%{systemduserunitdir}/gnome-session@gnome-login.target.d/gnome-login.session.conf
 %attr(1770,root,xdm) %dir /var/lib/gdm
 %attr(755,xdm,xdm) /var/lib/gdm/.local
 %attr(750,xdm,xdm) %dir /var/log/gdm
