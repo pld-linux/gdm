@@ -16,13 +16,13 @@ Summary(pt_BR.UTF-8):	Gerenciador de Entrada do GNOME
 Summary(ru.UTF-8):	Дисплейный менеджер GNOME
 Summary(uk.UTF-8):	Дисплейний менеджер GNOME
 Name:		gdm
-Version:	50.2
+Version:	50.3
 Release:	1
 Epoch:		2
 License:	GPL v2+
 Group:		X11/Applications
 Source0:	https://download.gnome.org/sources/gdm/50/%{name}-%{version}.tar.xz
-# Source0-md5:	b6cc3ad55bf918bc3c32e647ce35a531
+# Source0-md5:	45813d106c161020b343bb9ded5a42b8
 Source1:	%{name}.pamd
 Source2:	%{name}.init
 Source3:	%{name}-pld-logo.png
