@@ -16,13 +16,13 @@ Summary(pt_BR.UTF-8):	Gerenciador de Entrada do GNOME
 Summary(ru.UTF-8):	Дисплейный менеджер GNOME
 Summary(uk.UTF-8):	Дисплейний менеджер GNOME
 Name:		gdm
-Version:	50.3
+Version:	51.2
 Release:	1
 Epoch:		2
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://download.gnome.org/sources/gdm/50/%{name}-%{version}.tar.xz
-# Source0-md5:	45813d106c161020b343bb9ded5a42b8
+Source0:	https://download.gnome.org/sources/gdm/51/%{name}-%{version}.tar.xz
+# Source0-md5:	fca4c9e4b6fa979aab026cd837e4c8d3
 Source1:	%{name}.pamd
 Source2:	%{name}.init
 Source3:	%{name}-pld-logo.png
@@ -71,16 +71,16 @@ Requires(pre):	/bin/id
 Requires(pre):	/usr/sbin/groupadd
 Requires(pre):	/usr/sbin/useradd
 Requires(posttrans):	dconf
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	/usr/bin/X
 Requires:	accountsservice >= 0.6.35
 Requires:	gdm-wm >= 3.2.1
-Requires:	glib2 >= %{glib2_ver}
+Requires:	glib2%{?_isa} >= %{glib2_ver}
 Requires:	gnome-session >= 3.26.0
 Requires:	gnome-settings-daemon >= 3.26.0
 Requires:	iso-codes
-Requires:	json-glib >= 1.2.0
-Requires:	libgudev >= 232
+Requires:	json-glib%{?_isa} >= 1.2.0
+Requires:	libgudev%{?_isa} >= 232
 Requires:	pam >= 0.99.7.1
 Requires:	polkit-gnome >= 0.93
 Requires:	which
@@ -142,7 +142,7 @@ Summary(pl.UTF-8):	Skrypt init dla GDM-a
 Group:		X11/Applications
 Requires(post,preun):	/sbin/chkconfig
 Requires(post,preun,postun):	systemd-units >= 38
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	open
 Requires:	rc-scripts >= 0.4.3.0
 Requires:	systemd-units >= 38
@@ -157,7 +157,7 @@ Skrypt init dla GDM-a.
 Summary:	GDM libraries
 Summary(pl.UTF-8):	Biblioteki GDM
 Group:		Libraries
-Requires:	glib2 >= %{glib2_ver}
+Requires:	glib2%{?_isa} >= %{glib2_ver}
 
 %description libs
 GDM libraries.
@@ -169,10 +169,10 @@ Biblioteki GDM.
 Summary:	Header files for GDM
 Summary(pl.UTF-8):	Pliki nagłówkowe i dokumentacja
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
-Requires:	glib2-devel >= %{glib2_ver}
-Requires:	libselinux-devel
-Requires:	systemd-devel >= 1:209
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= %{glib2_ver}
+Requires:	libselinux-devel%{?_isa}
+Requires:	systemd-devel%{?_isa} >= 1:209
 
 %description devel
 This package contains the files necessary to develop applications
@@ -186,7 +186,7 @@ bibliotek programu GDM.
 Summary:	Static libraries for GDM
 Summary(pl.UTF-8):	Biblioteki statyczne dla GDM
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{epoch}:%{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description static
 This package contains static libraries for GDM.
